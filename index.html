@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 10 Months, Shrii 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff6f9c; --rose:#ffb3c8; --blush:#ffe4ec; --cream:#fff8f3;
+    --ink:#4a2433; --soft:#8a5a6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',sans-serif;color:var(--ink);
+    background:linear-gradient(180deg,var(--cream) 0%,var(--blush) 50%,var(--cream) 100%);
+    overflow-x:hidden;min-height:100vh;
+  }
+
+  /* floating hearts */
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{position:absolute;bottom:-40px;color:var(--pink);opacity:.55;animation:rise linear forwards}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+  /* intro envelope */
+  #intro{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    background:radial-gradient(circle at 50% 40%,#ffd6e3,#ffb3c8 70%);transition:opacity .9s ease,visibility .9s;
+    text-align:center;padding:20px;
+  }
+  #intro.gone{opacity:0;visibility:hidden}
+  #intro h2{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3.2rem);color:#fff;text-shadow:0 2px 12px rgba(180,40,90,.35)}
+  .envelope{position:relative;width:240px;height:160px;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .envelope .body{position:absolute;inset:0;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(160,40,80,.3)}
+  .envelope .flap{position:absolute;top:0;left:0;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-top:95px solid #ffe0ea;transform-origin:top;transition:transform .6s;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.06))}
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .envelope .seal{position:absolute;left:50%;top:70px;transform:translate(-50%,-50%);font-size:2.2rem;z-index:3;transition:opacity .3s}
+  .envelope.open .seal{opacity:0}
+  #intro p{color:#fff;font-weight:600;letter-spacing:.05em}
+
+  main{position:relative;z-index:1}
+  section{padding:80px 20px;max-width:1100px;margin:0 auto}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+  .hero .small{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--soft)}
+  .hero h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,11vw,7rem);line-height:1;color:var(--pink);text-shadow:0 4px 24px rgba(255,111,156,.3)}
+  .hero .names{font-family:'Caveat',cursive;font-size:clamp(1.8rem,5vw,2.6rem)}
+  .hero .names span{color:var(--pink);display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+  .big10{font-family:'Dancing Script',cursive;font-size:clamp(6rem,24vw,13rem);line-height:.9;
+    background:linear-gradient(135deg,#ff6f9c,#ffa3be,#ff6f9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .scroll{margin-top:30px;font-size:.95rem;color:var(--soft);animation:bob 2s infinite}
+
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:10px}
+  .stat{background:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 8px 24px rgba(255,111,156,.15);min-width:130px}
+  .stat b{display:block;font-size:1.8rem;color:var(--pink)}
+  .stat small{color:var(--soft)}
+
+  h3.title{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,6vw,3.4rem);text-align:center;color:var(--pink);margin-bottom:10px}
+  p.sub{text-align:center;color:var(--soft);font-family:'Caveat',cursive;font-size:1.5rem;margin-bottom:46px}
+
+  /* polaroid gallery */
+  .gallery{columns:3 260px;column-gap:26px}
+  .polaroid{
+    break-inside:avoid;background:#fff;padding:12px 12px 16px;margin-bottom:30px;border-radius:4px;
+    box-shadow:0 10px 30px rgba(120,40,70,.15);transform:rotate(var(--r,0deg));
+    transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in;
+    opacity:0;translate:0 40px;
+  }
+  .polaroid.show{opacity:1;translate:0 0;transition:opacity .8s ease,translate .8s ease,transform .35s ease,box-shadow .35s}
+  .polaroid:hover{transform:rotate(0) scale(1.03);box-shadow:0 18px 40px rgba(120,40,70,.25);z-index:2;position:relative}
+  .polaroid img{width:100%;display:block;border-radius:2px}
+  .polaroid figcaption{font-family:'Caveat',cursive;font-size:1.45rem;text-align:center;margin-top:10px;color:var(--ink)}
+
+  /* letter */
+  .letter-wrap{display:flex;justify-content:center}
+  .letter{
+    position:relative;max-width:720px;width:100%;background:#fffdf8;padding:56px 44px 50px;border-radius:6px;
+    box-shadow:0 20px 50px rgba(120,40,70,.18);
+    background-image:repeating-linear-gradient(transparent 0 37px,#f6d6e0 37px 38px);
+    background-position:0 30px;
+  }
+  .letter::before{content:'💌';position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:3rem}
+  .letter p{font-family:'Caveat',cursive;font-size:1.65rem;line-height:38px;white-space:pre-wrap}
+  .letter .sign{text-align:right;margin-top:20px;font-family:'Dancing Script',cursive;font-size:2rem;color:var(--pink)}
+  .cursor{display:inline-block;width:2px;height:1.2em;background:var(--pink);vertical-align:middle;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #typeBtn{display:block;margin:0 auto 30px;font-family:'Quicksand';font-weight:600}
+
+  .btn{font-family:'Quicksand',sans-serif;font-weight:600;background:var(--pink);color:#fff;border:none;padding:14px 30px;border-radius:999px;font-size:1.05rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,111,156,.4);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,111,156,.5)}
+
+  /* reasons */
+  .reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,42vw),1fr));gap:20px}
+  .card{perspective:900px;height:150px;cursor:pointer}
+  .card-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+  .card.flip .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;backface-visibility:hidden}
+  .front{background:linear-gradient(135deg,#ff8fb1,#ffb8cc);color:#fff;font-family:'Dancing Script',cursive;font-size:2rem;box-shadow:0 10px 26px rgba(255,111,156,.3)}
+  .back{background:#fff;transform:rotateY(180deg);font-family:'Caveat',cursive;font-size:1.5rem;box-shadow:0 10px 26px rgba(120,40,70,.12)}
+
+  /* finale */
+  .finale{text-align:center;padding-bottom:120px}
+  .finale h2{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,8vw,4.5rem);color:var(--pink);margin-bottom:14px}
+  .finale p{font-family:'Caveat',cursive;font-size:1.8rem;margin-bottom:30px}
+  #burst{position:fixed;inset:0;pointer-events:none;z-index:60}
+  .pop{position:absolute;font-size:1.6rem;animation:pop 1.6s ease-out forwards}
+  @keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--rot));opacity:0}}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;background:rgba(60,15,35,.85);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+  #music{position:fixed;bottom:18px;right:18px;z-index:40;width:52px;height:52px;border-radius:50%;padding:0;font-size:1.4rem}
+
+  footer{text-align:center;padding:30px;color:var(--soft);font-size:.9rem;position:relative;z-index:1}
+
+  @media (max-width:600px){
+    .letter{padding:48px 22px 40px}
+    .letter p{font-size:1.45rem}
+    section{padding:60px 16px}
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+<div id="burst"></div>
+
+<!-- Intro -->
+<div id="intro">
+  <h2>Hey Shrii, you've got mail 💌</h2>
+  <div class="envelope" id="env">
+    <div class="body"></div>
+    <div class="flap"></div>
+    <div class="seal">💗</div>
+  </div>
+  <p>tap the envelope</p>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="small">to my cutu, my bby, my everything</div>
+    <h1>Happy Anniversary</h1>
+    <div class="big10">10</div>
+    <div class="names">months of Suki <span>♥</span> Shrii</div>
+    <div class="stats">
+      <div class="stat"><b>10</b><small>months</small></div>
+      <div class="stat"><b id="days">~300</b><small>days of us</small></div>
+      <div class="stat"><b>∞</b><small>i love yous</small></div>
+    </div>
+    <div class="scroll">scroll down bby ↓</div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="memories">
+    <h3 class="title">Our Little Memories</h3>
+    <p class="sub">every one of these is my favourite</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- Letter -->
+  <section id="letter">
+    <h3 class="title">A Letter For You</h3>
+    <p class="sub">from suki, with too much love</p>
+    <button class="btn" id="typeBtn">read my letter 💗</button>
+    <div class="letter-wrap">
+      <div class="letter">
+        <p id="letterText"></p>
+        <div class="sign" id="sign" style="opacity:0;transition:opacity 1s">— your Suki 😚</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons -->
+  <section id="reasons">
+    <h3 class="title">Why You're My Favourite</h3>
+    <p class="sub">tap each one</p>
+    <div class="reasons" id="reasonsGrid"></div>
+  </section>
+
+  <!-- Finale -->
+  <section class="finale">
+    <h2>Here's to forever, Shrii</h2>
+    <p>10 months down, a whole lifetime to go 💞</p>
+    <button class="btn" id="loveBtn">press if you love Suki too 🥹</button>
+  </section>
+</main>
+
+<footer>made with all my love, only for Shrii 🤍</footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+  // ---------- Photos ----------
+  const photos = [
+    ["photos/09.jpg","us + the sea at night 🌊"],
+    ["photos/03.jpg","9 months ✓ ... now 10 🥹"],
+    ["photos/08.jpg","that laugh. i'm done for."],
+    ["photos/01.jpg","listening to me yap like a champ"],
+    ["photos/10.jpg","my safe place"],
+    ["photos/06.jpg","prettiest girl ever (filter not needed)"],
+    ["photos/11.jpg","dessert dates 🍫"],
+    ["photos/04.jpg","matching shirts, unmatched debates 😂"],
+    ["photos/05.jpg","blurry but my favourite"],
+    ["photos/07.jpg","twinning in navy"],
+    ["photos/12.jpg","work dates with my bby"],
+    ["photos/02.jpg","the 'suki pls' face 😤"],
+  ];
+  const gal = document.getElementById('gallery');
+  photos.forEach(([src,cap],i)=>{
+    const f=document.createElement('figure');
+    f.className='polaroid';
+    f.style.setProperty('--r',((i%2?1:-1)*(1+Math.random()*2.5)).toFixed(1)+'deg');
+    f.innerHTML=`<img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption>`;
+    f.onclick=()=>{lb.querySelector('img').src=src;lb.classList.add('on')};
+    gal.appendChild(f);
+  });
+  const lb=document.getElementById('lb');
+  lb.onclick=()=>lb.classList.remove('on');
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.polaroid').forEach(p=>io.observe(p));
+
+  // ---------- Floating hearts ----------
+  const hearts=document.getElementById('hearts');
+  const glyphs=['♥','💗','💕','♡','💖'];
+  function spawnHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(12+Math.random()*22)+'px';
+    h.style.animationDuration=(7+Math.random()*8)+'s';
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),16000);
+  }
+  setInterval(spawnHeart,700);
+
+  // ---------- Intro ----------
+  const env=document.getElementById('env'), intro=document.getElementById('intro');
+  function openIntro(){
+    env.classList.add('open');
+    burst(window.innerWidth/2,window.innerHeight/2,30);
+    setTimeout(()=>intro.classList.add('gone'),900);
+  }
+  env.onclick=openIntro;
+  intro.onclick=e=>{if(e.target===intro)openIntro()};
+
+  // ---------- Letter (typewriter) ----------
+  const letter = `Happy 10th month anniversary Shriyaaaaaa, I love you sooooooo much my cutu.
+
+I'm so lucky to have you, you're sooooo precious to me bby. Thank you for supporting me when I was low — happy, sad, in whatever state I was, you were there for me. You never let me feel lonely, and I would have never imagined I would get a girl like you.
+
+One day I wanna become sooo rich that you can fulfill all your shopping 😂 and also I will always cherish us till I rest. I love you soooooooo much.
+
+Abhi I'll start gym bhi and I will become hotter for you hehe, because you're already the prettiest girl ever, so I have to be atleast thora good looking to date someone like you 😂
+
+Happy 10th anniversary again bbyy, I love you 😚😚😚😚😚`;
+  const lt=document.getElementById('letterText'), btn=document.getElementById('typeBtn');
+  let typing=false;
+  btn.onclick=()=>{
+    if(typing) return;
+    typing=true; btn.style.visibility='hidden';
+    let i=0; const chars=[...letter];
+    lt.innerHTML='<span class="cursor"></span>';
+    (function step(){
+      if(i<chars.length){
+        const c=chars[i++];
+        lt.firstChild.nodeType===3 ? lt.firstChild.textContent+=c : lt.insertBefore(document.createTextNode(c),lt.firstChild);
+        setTimeout(step, c==='\n'?220 : /[.,!—]/.test(c)?140 : 28);
+      } else {
+        lt.querySelector('.cursor').remove();
+        document.getElementById('sign').style.opacity=1;
+        const r=lt.getBoundingClientRect(); burst(r.left+r.width/2,r.bottom,24);
+      }
+    })();
+  };
+
+  // ---------- Reasons ----------
+  const reasons=[
+    ["01","you never let me feel lonely"],
+    ["02","you stayed in my low days too"],
+    ["03","that laugh with your eyes closed"],
+    ["04","you listen to all my yapping"],
+    ["05","you're the prettiest girl ever"],
+    ["06","every date feels like home"],
+    ["07","you make normal days special"],
+    ["08","you're simply my Shrii 💗"],
+  ];
+  const rg=document.getElementById('reasonsGrid');
+  reasons.forEach(([n,t])=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="card-inner"><div class="face front">reason ${n}</div><div class="face back">${t}</div></div>`;
+    c.onclick=()=>c.classList.toggle('flip');
+    rg.appendChild(c);
+  });
+
+  // ---------- Heart burst ----------
+  const burstEl=document.getElementById('burst');
+  function burst(x,y,n=40){
+    for(let k=0;k<n;k++){
+      const s=document.createElement('div');
+      s.className='pop';
+      s.textContent=glyphs[k%glyphs.length];
+      s.style.left=x+'px'; s.style.top=y+'px';
+      const a=Math.random()*Math.PI*2, d=120+Math.random()*260;
+      s.style.setProperty('--x',Math.cos(a)*d+'px');
+      s.style.setProperty('--y',Math.sin(a)*d+'px');
+      s.style.setProperty('--rot',(Math.random()*360-180)+'deg');
+      burstEl.appendChild(s);
+      setTimeout(()=>s.remove(),1700);
+    }
+  }
+  const loveBtn=document.getElementById('loveBtn');
+  loveBtn.onclick=e=>{
+    burst(e.clientX,e.clientY,60);
+    loveBtn.textContent='yayyy i knew it 😚💗';
+  };
+</script>
+</body>
+</html>
